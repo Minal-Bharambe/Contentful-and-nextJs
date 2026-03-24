@@ -5,7 +5,8 @@ This is the Next.js starter site (and course files) for the Next.js & Contentful
 To use the starter project, run the following in a terminal:
 
 ```bash
-npx create-next-app [your-site-name] -e https://github.com/iamshaunjp/next-contentful/tree/lesson-1-starter-site
+nvm use v14.17.1
+npx create-next-app [contentful-demo] -e [https://github.com/Minal-Bharambe/Contentful-and-nextJs.git]
 ```
 # 🌴 Beach Resort Website (Next.js + Contentful)
 
@@ -48,11 +49,11 @@ It demonstrates:
 
 ### 🏠 Home Page
 
-![Home Page](./screenshots/home.png)
+![Home Page](./screenshots/homePage.png)
 
 ### 🏖️ Resort Details Page
 
-![Details Page](./screenshots/details.png)
+![Details Page](./screenshots/detailsPage.png)
 
 ### 📦 Contentful CMS Dashboard
 
