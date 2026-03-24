@@ -19,9 +19,9 @@ function HeroBanner({resBanner}) {
                     <h1 className={styles.title}>{title}</h1>
                     <p className={styles.description}>{description}</p>
                 </div>
-                <div className={styles.actions}> 
+                {/* <div className={styles.actions}> 
                     <Link href={'/rooms/' + link}><a>OUR ROOMS</a></Link>
-                </div>
+                </div> */}
             </div>
         </div>
     )

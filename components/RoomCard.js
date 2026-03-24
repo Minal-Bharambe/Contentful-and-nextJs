@@ -6,9 +6,10 @@ function RoomCard({rooms}) {
     const {pageLink,price,title} = rooms.fields
     return ( 
         <div className={styles.card}>
-            <div className={styles.imageContainer} style={{ height: "225px", width: "400px", margin: "0 auto" }}>
+            <div className={styles.imageContainer} >
                 <Image
                     src={'https:' + rooms.fields.thumbnail.fields.file.url}
+                    style={{objectFit: 'cover'}}
                     width={rooms.fields.thumbnail.fields.file.details.image.width} 
                     height={rooms.fields.thumbnail.fields.file.details.image.height}
                 />

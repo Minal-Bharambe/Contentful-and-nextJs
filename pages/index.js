@@ -2,7 +2,7 @@ import { createClient } from "contentful"
 import FeaturedRooms from "../components/FeaturedRooms";
 import Services from "../components/Services";
 import HeroBanner from "../components/HeroBanner";
-
+import ResortTestimonial from "../components/ResortTestimonial";
 export async function getStaticProps() {
   const client = createClient({
     space: process.env.CONTENTFUL_SPACE_ID,
@@ -12,7 +12,7 @@ export async function getStaticProps() {
   const resRooms = await client.getEntries({content_type: 'rooms'})
   const resFeaturedRooms = await client.getEntries({content_type: 'featuredRooms'})
   const resBanner = await client.getEntries({content_type: 'heroBanner'})
-  
+  const resTestimonial = await client.getEntries({content_type: 'testimonial'})
 // text = tile -> symbol(single line)
 // text=> slug -> uniq and required -> symbol(slug)
 // media -> thumnail
@@ -25,16 +25,20 @@ export async function getStaticProps() {
       resRooms: resRooms.items,
       resBanner: resBanner.items,
       featuredRooms: resFeaturedRooms.items,
+      resTestimonial: resTestimonial.items
     }
   }
 }
-export default function Recipes({services, featuredRooms, resRooms, resBanner}) {
-  console.log(services, featuredRooms, resRooms, resBanner)
+export default function Resort({services, featuredRooms, resRooms, resBanner, resTestimonial}) {
+  console.log(services, featuredRooms, resRooms, resBanner, resTestimonial);
   return (
     <div>
       <HeroBanner resBanner={resBanner}/>
       <Services services={services}/>
       <FeaturedRooms  resRooms={resRooms}/>
+      <ResortTestimonial resTestimonial={resTestimonial}/>
     </div>
   )
 }
+//style as object => styled component, taiwind, 
+//performance => upgrade next 12+, app router, data fetching on component level logic. 

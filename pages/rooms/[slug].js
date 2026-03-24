@@ -10,7 +10,7 @@ const client = createClient({
 
 export const getStaticPaths = async () => {
     const res = await client.getEntries({
-        content_type: 'rooms'
+        content_type: 'rooms',
     })
 
     const paths = res.items.map(item => {
@@ -38,7 +38,8 @@ export async function getStaticProps({params}) {
 
 export default function RoomDetails({rooms}) {
     console.log("rooms", rooms);
-    const {heroTitle, thumbnail, pictures, highlight, details, info, pageLink} = rooms.fields
+    const {heroTitle, thumbnail, pictures, highlight, details, info, pageLink, heroBannerNew} = rooms.fields
+    console.log("heroBannerNew", heroBannerNew);
     return (
         <>
             <div className={styles.heroBanner}>
@@ -95,6 +96,7 @@ export default function RoomDetails({rooms}) {
                     </ul>
                 </div>
             </div>
+            {/* <p>{heroBannerNew?.fields?.heroTitle}</p> */}
         </>
     )
 }

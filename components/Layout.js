@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
+const currentYear = new Date().getFullYear();
 
 export default function Layout({ children }) {
   console.log({children})
@@ -8,13 +9,15 @@ export default function Layout({ children }) {
     <div className="layout">
       <header>
         <Link href="/">
-          <Image
-            src="/beachLogo.png"
-            width="100" 
-            height="100"
-          />
+          <a>
+            <Image
+              src="/beachLogo.png"
+              width="100" 
+              height="100"
+              />
+          </a>
         </Link>
-        <ul class="nav-links">
+        <ul className="nav-links">
           <li><a href="/">Home</a></li>
           <li><a href="/rooms">Rooms</a></li>
         </ul>
@@ -25,7 +28,7 @@ export default function Layout({ children }) {
       </div>
 
       <footer>
-        <p>Copyright &copy; 2024 BEACHRESORT</p>
+        <p>Copyright &copy; {currentYear} BEACHRESORT</p>
       </footer>
     </div>
   )
